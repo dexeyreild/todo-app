@@ -1,0 +1,58 @@
+<mxfile host="app.diagrams.net" agent="ZCode">
+  <diagram id="todo-class-diagram" name="Диаграмма классов">
+    <mxGraphModel dx="1062" dy="767" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="820" pageHeight="680" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=18;fontStyle=1;fontColor=#111827;" value="Диаграмма классов — Список дел (To-Do List)" vertex="1">
+          <mxGeometry height="26" width="640" x="80" y="16" as="geometry" />
+        </mxCell>
+        <mxCell id="ui" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=0;resizeLast=0;collapsible=0;marginBottom=0;rounded=0;shadow=0;swimlaneFillColor=#EFF6FF;strokeWidth=2;fontSize=13;" value="ConsoleUI" vertex="1">
+          <mxGeometry height="114" width="250" x="80" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="ui_attr" parent="ui" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=12;whiteSpace=wrap;" value="- manager: TaskManager" vertex="1">
+          <mxGeometry height="28" width="250" y="26" as="geometry" />
+        </mxCell>
+        <mxCell id="ui_m" parent="ui" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=12;whiteSpace=wrap;" value="+ run()&lt;br&gt;+ print_menu()&lt;br&gt;+ print_tasks()" vertex="1">
+          <mxGeometry height="60" width="250" y="54" as="geometry" />
+        </mxCell>
+        <mxCell id="mgr" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=0;resizeLast=0;collapsible=0;marginBottom=0;rounded=0;shadow=0;swimlaneFillColor=#EFF6FF;strokeWidth=2;fontSize=13;" value="TaskManager" vertex="1">
+          <mxGeometry height="130" width="250" x="80" y="262" as="geometry" />
+        </mxCell>
+        <mxCell id="mgr_attr" parent="mgr" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=12;whiteSpace=wrap;" value="- tasks: list" vertex="1">
+          <mxGeometry height="28" width="250" y="26" as="geometry" />
+        </mxCell>
+        <mxCell id="mgr_m" parent="mgr" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=12;whiteSpace=wrap;" value="+ add_task(task: Task)&lt;br&gt;+ remove_task(title: str)&lt;br&gt;+ get_all(): list&lt;br&gt;+ find_by_title(title: str): Task" vertex="1">
+          <mxGeometry height="76" width="250" y="54" as="geometry" />
+        </mxCell>
+        <mxCell id="task" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=0;resizeLast=0;collapsible=0;marginBottom=0;rounded=0;shadow=0;swimlaneFillColor=#EFF6FF;strokeWidth=2;fontSize=13;" value="Task" vertex="1">
+          <mxGeometry height="130" width="240" x="480" y="262" as="geometry" />
+        </mxCell>
+        <mxCell id="task_attr" parent="task" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=12;whiteSpace=wrap;" value="+ title: str&lt;br&gt;+ deadline: str&lt;br&gt;+ done: bool" vertex="1">
+          <mxGeometry height="60" width="240" y="26" as="geometry" />
+        </mxCell>
+        <mxCell id="task_m" parent="task" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=12;whiteSpace=wrap;" value="+ mark_done()&lt;br&gt;+ __str__(): str" vertex="1">
+          <mxGeometry height="44" width="240" y="86" as="geometry" />
+        </mxCell>
+        <mxCell id="st" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=0;resizeLast=0;collapsible=0;marginBottom=0;rounded=0;shadow=0;swimlaneFillColor=#EFF6FF;strokeWidth=2;fontSize=13;" value="TaskStorage" vertex="1">
+          <mxGeometry height="98" width="250" x="80" y="470" as="geometry" />
+        </mxCell>
+        <mxCell id="st_attr" parent="st" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=12;whiteSpace=wrap;" value="- filename: str" vertex="1">
+          <mxGeometry height="28" width="250" y="26" as="geometry" />
+        </mxCell>
+        <mxCell id="st_m" parent="st" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=12;whiteSpace=wrap;" value="+ load(): list&lt;br&gt;+ save(tasks: list)" vertex="1">
+          <mxGeometry height="44" width="250" y="54" as="geometry" />
+        </mxCell>
+        <mxCell id="assoc" edge="1" parent="1" source="ui" style="endArrow=open;endFill=0;endSize=8;html=1;strokeColor=#64748B;strokeWidth=2;fontSize=11;fontStyle=2;fontColor=#6B7280;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="mgr" value="ассоциация">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="aggr" edge="1" parent="1" source="mgr" style="startArrow=diamondThin;startSize=14;startFill=0;endArrow=none;html=1;strokeColor=#64748B;strokeWidth=2;fontSize=11;fontStyle=2;fontColor=#6B7280;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="task" value="агрегация">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="dep" edge="1" parent="1" source="mgr" style="dashed=1;endArrow=open;endFill=0;endSize=8;html=1;strokeColor=#64748B;strokeWidth=2;fontSize=11;fontStyle=2;fontColor=#6B7280;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="st" value="зависимость">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
