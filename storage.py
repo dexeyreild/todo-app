@@ -1,4 +1,5 @@
 import json
+import os
 from logic import Task
 
 class Storage:
@@ -9,6 +10,8 @@ class Storage:
 
     def save(self, tasks: list[Task]) -> None:
         data = [task.to_dict() for task in tasks]
+        if os.path.exists(self.path):
+            os.replace(self.path, f"{self.path}.bak")
         with open(self.path, "w", encoding="utf-8") as f:
             json.dump(data, f, ensure_ascii=False, indent=2)
 
