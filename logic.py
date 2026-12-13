@@ -43,12 +43,14 @@ class TaskManager:
     def add_task(self, title: str, deadline: str) -> Task:
         task = Task(title, deadline)
         self.tasks.append(task)
+        self.save()
         return task
 
     def remove_task(self, title: str) -> None:
         for task in self.tasks:
             if task.title == title:
                 self.tasks.remove(task)
+                self.save()
                 return
         raise ValueError(f"Дело «{title}» не найдено")
 
@@ -56,6 +58,7 @@ class TaskManager:
         for task in self.tasks:
             if task.title == title:
                 task.mark_done()
+                self.save()
                 return
         raise ValueError(f"Дело «{title}» не найдено")
 
