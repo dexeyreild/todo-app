@@ -80,3 +80,6 @@ class TaskManager:
     def find_by_title(self, fragment: str) -> list[Task]:
         fragment = fragment.lower()
         return [task for task in self.tasks if fragment in task.title.lower()]
+
+    def get_sorted_by_deadline(self) -> list[Task]:
+        return sorted(self.tasks, key=lambda t: t.deadline)

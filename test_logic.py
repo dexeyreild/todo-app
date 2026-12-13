@@ -55,6 +55,10 @@ class TestTaskManager(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.manager.mark_done("Нет такого")
 
+    def test_get_sorted_by_deadline(self):
+        result = self.manager.get_sorted_by_deadline()
+        self.assertEqual([t.title for t in result], ["Хлеб", "Цветы"])
+
 
 if __name__ == "__main__":
     unittest.main()
