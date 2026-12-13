@@ -22,12 +22,23 @@ class Task:
     def from_dict(cls, data: dict) -> "Task":
         return cls(data["title"], data["deadline"], data.get("done", False))
 
+from storage import Storage
 
 class TaskManager:
     """Управляет списком дел."""
 
-    def __init__(self):
+    def __init__(self, storage: Storage | None = None):
+        self.storage = storage
         self.tasks: list[Task] = []
+
+    def load(self) -> None:
+        if self.storage is not None:
+            self.tasks = self.storage.load()
+
+    def save(self) -> None:
+        if self.storage is not None:
+            self.storage.save(self.get_all())
+
 
     def add_task(self, title: str, deadline: str) -> Task:
         task = Task(title, deadline)
