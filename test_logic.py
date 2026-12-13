@@ -24,6 +24,22 @@ class TestTask(unittest.TestCase):
         with self.assertRaises(ValueError):
             Task("   ", "2025-11-01")
 
+    def test_empty_and_blank_titles_raise(self):
+        for bad in ["", "   ", "\t\n", " \t "]:
+            with self.subTest(title=repr(bad)):
+                with self.assertRaises(ValueError):
+                    Task(bad, "2025-11-01")
+
+    def test_invalid_date_raises(self):
+        for bad in ["завтра", "2025-13-40", "01.11.2025"]:
+            with self.subTest(deadline=repr(bad)):
+                with self.assertRaises(ValueError):
+                    Task("Дело", bad)
+
+    def test_valid_date_passes(self):
+        task = Task("Дело", "2025-11-01")
+        self.assertEqual(task.deadline, "2025-11-01")
+
 class TestTaskManager(unittest.TestCase):
     def setUp(self):
         self.manager = TaskManager()
@@ -59,6 +75,25 @@ class TestTaskManager(unittest.TestCase):
         result = self.manager.get_sorted_by_deadline()
         self.assertEqual([t.title for t in result], ["Хлеб", "Цветы"])
 
+    def test_empty_and_blank_titles_raise(self):
+        for bad in ["", "   ", "\t\n", " \t "]:
+            with self.subTest(title=repr(bad)):
+                with self.assertRaises(ValueError):
+                    Task(bad, "2025-11-01")
+
+    def test_invalid_date_raises(self):
+        for bad in ["завтра", "2025-13-40", "01.11.2025"]:
+            with self.subTest(deadline=repr(bad)):
+                with self.assertRaises(ValueError):
+                    Task("Дело", bad)
+
+    def test_valid_date_passes(self):
+        task = Task("Дело", "2025-11-01")
+        self.assertEqual(task.deadline, "2025-11-01")
+
+def test_title_is_stripped():
+    task = Task(" Хлеб ", "2025-11-01")
+    assert task.title == "Хлеб"
 
 if __name__ == "__main__":
     unittest.main()
