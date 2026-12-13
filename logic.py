@@ -1,3 +1,5 @@
+from datetime import datetime
+
 class Task:
     """Дело в списке дел."""
 
@@ -5,6 +7,10 @@ class Task:
         if not title or not title.strip():
             raise ValueError("Название дела не может быть пустым")
         self.title = title.strip()
+        try:
+            self.deadline = datetime.strptime(deadline, "%Y-%m-%d")
+        except ValueError:
+            raise ValueError("Срок должен быть в формате ГГГГ-ММ--ДД")
         self.deadline = deadline
         self.done = done
 
