@@ -15,6 +15,13 @@ class Task:
         status = "[x]" if self.done else "[ ]"
         return f"{status} {self.title} (срок: {self.deadline})"
 
+    def to_dict(self) -> dict:
+        return {"title": self.title, "deadline": self.deadline, "done": self.done}
+
+    @classmethod
+    def from_dict(cls, data: dict) -> "Task":
+        return cls(data["title"], data["deadline"], data.get("done", False))
+
 
 class TaskManager:
     """Управляет списком дел."""
